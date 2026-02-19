@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\OrderNotificationController;
+use App\Http\Controllers\TestController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\OrderNotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,7 +16,11 @@ use App\Http\Controllers\OrderNotificationController;
 |
 */
 
+// Route::get('/test', [TestController::class, 'index']);
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
 
 });
+
 Route::post('/orders/delivered', [OrderNotificationController::class, 'handle']);
