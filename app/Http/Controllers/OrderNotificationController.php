@@ -16,6 +16,7 @@ class OrderNotificationController extends Controller
             'order_id'     => 'integer',
             'order_number' => 'required|string',
             'user_email'   => 'required|email',
+            'user_name'    => 'required|string',
         ]);
 
         SendOrderCompletedEmail::dispatch($data);

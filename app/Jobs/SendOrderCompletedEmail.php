@@ -27,7 +27,7 @@ class SendOrderCompletedEmail implements ShouldQueue
      */
     public function handle(): void
     {
-        Mail::to($this->data['email'])
+        Mail::to($this->data['user_email'])
             ->send(new OrderCompletedMail($this->data));
     }
 }
